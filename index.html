@@ -60,7 +60,7 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 #stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .layer{position:absolute;inset:0;transform-origin:0 0}
 .layer>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.p{position:absolute;padding:0!important;min-height:0;border-radius:50%;color:var(--dark);display:grid;place-items:center;touch-action:none;transform:translate(-50%,-50%)}
+.p{position:absolute;padding:0!important;min-height:0;border-radius:50%;color:#fff;display:grid;place-items:center;touch-action:none;transform:translate(-50%,-50%)}
 .p,.p:hover{background:var(--c)}
 .p:hover{box-shadow:0 0 0 4px #10262e1f}
 .lab{display:block;text-align:center;font-weight:500;line-height:1.12;hyphens:manual;overflow-wrap:break-word;overflow:hidden;pointer-events:none}
@@ -116,7 +116,7 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 
 <script>
 {
-const $=i=>document.getElementById(i), COL=['#eedcb2','#ff8a6e','#ffd166','#7cc6f2','#7fd8b4','#f7a1c4','#b9a7f0'], CN=['Sabbia','Corallo','Sole','Cielo','Menta','Rosa','Lilla'];
+const $=i=>document.getElementById(i), COL=['#455a64', '#c0432b', '#946200', '#1f6cb0', '#1f7a55', '#b5306f', '#6b4db0'], CN=['Ardesia', 'Mattone', 'Ocra', 'Blu', 'Verde', 'Magenta', 'Viola'];
 const NS='http://www.w3.org/2000/svg', uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='c')e.style.setProperty('--c',p[a]);else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e};
 const s=(t,p={},...k)=>{const e=document.createElementNS(NS,t);for(const a in p)e.setAttribute(a,p[a]);e.append(...k);return e};
