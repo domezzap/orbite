@@ -65,6 +65,7 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 .p:hover{box-shadow:0 0 0 4px #10262e1f}
 .lab{display:block;text-align:center;font-weight:500;line-height:1.12;hyphens:manual;overflow-wrap:break-word;overflow:hidden;pointer-events:none}
 .p.sun .lab{font-weight:600}
+.p.plus::after{content:"";position:absolute;inset:-7px;border-radius:50%}
 .p.plus,.p.plus:hover{background:var(--deep);color:var(--ink);border:2px dashed var(--line);font-size:26px;line-height:1}
 .p.up{outline:2px solid var(--line);outline-offset:4px}
 .p.drag{z-index:5;opacity:.88;box-shadow:0 8px 0 #10262e22}
@@ -238,32 +239,40 @@ const UP={x:48,y:48,r:36}; // la madre, in alto a sinistra
 function geometry(n,up){
   const S=$('stage'),W=S.clientWidth,cx=W/2;let H=S.clientHeight;
   const calc=rc=>{const cy=H/2,re=rc+9;let lim=Math.min(W,H)/2-3;if(up)lim=Math.min(lim,Math.hypot(cx-UP.x,cy-UP.y)-UP.r-8);
-    const R=Math.max(70,lim-re),len=2*Math.PI*R,T=[];
-    for(let i=0;i<=360;i++){const a=i*Math.PI/180-Math.PI/2;T.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),len:len*i/360})}
-    return{W,H,cx,cy,rc,re,R,T,len,cap:Math.max(2,Math.floor(len/(2*re+1))-1),Rc:Math.max(36,Math.min(92,R-re-8))}};
+    const R=Math.max(70,lim-re),len=2*Math.PI*R;
+    return{W,H,cx,cy,rc,re,R,cap:Math.max(2,Math.floor(len/(2*rc+42))),Rc:Math.max(36,Math.min(92,R-re-8))}};
   const top=Math.max(34,Math.min(56,Math.min(W,H)*.115)),go=()=>{let g;for(let rc=top;;rc-=2){g=calc(Math.max(34,rc));if(n<=g.cap||rc<=34)return g}};
   let g=go();if(n>g.cap){H-=50;g=go()}return g}
-const at=(g,f)=>{const l=f*g.len;return g.T.find(p=>p.len>=l)||g.T[0]};
+const mod=f=>((f%1)+1)%1, at=(g,f)=>{const a=(f-.25)*2*Math.PI;return{x:g.cx+g.R*Math.cos(a),y:g.cy+g.R*Math.sin(a)}};
+// n pianeti a distanza uguale. Se il rigo verso la madre ne toccherebbe uno, l'orbita ruota del minimo; il + sta sempre a metà fra due
+function slots(g,n,up){
+  let f0=0,plus=n?(n-.5)/n:.5;
+  if(up&&n){const line=mod(Math.atan2(UP.y-g.cy,UP.x-g.cx)/(2*Math.PI)+.25),gap=1/n,need=Math.min(gap/2,Math.asin(Math.min(1,(g.rc+16)/g.R))/(2*Math.PI));
+    const d=mod(line*n)/n; // distanza del rigo dal pianeta che lo precede
+    if(d<need)f0=d-need;else if(gap-d<need)f0=need-(gap-d);
+    if(n>1){const k=Math.floor(mod(line-f0)*n+1e-6)%n;plus=((k===n-1?n-2:n-1)+.5)/n}else plus=mod(line-f0)>.5?.35:.65}
+  return{f0,pos:i=>at(g,f0+i/n),plus:at(g,f0+plus),pr:n>1?Math.max(15,Math.min(26,g.R*Math.sin(Math.PI/n)-g.rc-13)):26}}
 function fit(b,r){const l=b.firstChild,w=r*1.56;l.style.width=w+'px';l.style.maxHeight=r*1.5+'px';let f=Math.min(21,r*.34);for(;;f-=1){l.style.fontSize=f+'px';if(f<=12||(l.scrollHeight<=r*1.5&&l.scrollWidth<=w+1))break}}
 const V='aeiouàèéìíòóùú',soft=t=>t.replace(/\p{L}{8,}/gu,w=>[`([${V}]([^${V}]))(?=\\2[${V}])`,`(.[${V}][lmnrsct])(?=[^${V}h\u00AD][${V}r].)`,`(..[${V}])(?=[^${V}\u00AD][${V}].)`].reduce((a,r)=>a.replace(new RegExp(r,'gi'),'$1\u00AD'),w));
 function planet(n,x,y,r,cls){const t=n.t||'Senza nome',b=h('button',{className:'p '+cls,c:col(n)},h('span',{className:'lab',textContent:(n.e?n.e+'\n':'')+soft(t)}));b.setAttribute('aria-label',t);if(n.e)b.firstChild.style.whiteSpace='pre-line';Object.assign(b.style,{left:x+'px',top:y+'px',width:2*r+'px',height:2*r+'px'});return b}
 function draw(anim){
   if(!cur||$('map').hidden)return;
-  const S=$('stage'),old=S.querySelector('.layer:last-of-type'),was=layout,n=cur.nodes[pos],up=parentOf(pos),g=geometry(n.k.length,up);
+  const S=$('stage'),old=[...S.querySelectorAll('.layer')].at(-1),was=layout,n=cur.nodes[pos],up=parentOf(pos),g=geometry(n.k.length,up);
   const pages=Math.ceil(n.k.length/g.cap)||1;
   if(anim?.show){const i=n.k.indexOf(anim.show);if(i>=0)page=Math.floor(i/g.cap)}
   page=Math.min(page,pages-1);
-  const ids=n.k.slice(page*g.cap,(page+1)*g.cap),slots=ids.length+1,L=h('div',{className:'layer'}),v=s('svg',{'aria-hidden':'true'});
+  const ids=n.k.slice(page*g.cap,(page+1)*g.cap),sl=slots(g,ids.length,up),L=h('div',{className:'layer'}),v=s('svg',{'aria-hidden':'true'});
   v.append(s('circle',{cx:g.cx,cy:g.cy,r:g.R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));
+  if(up){const a=Math.atan2(g.cy-UP.y,g.cx-UP.x);v.append(s('line',{x1:UP.x+(UP.r+6)*Math.cos(a),y1:UP.y+(UP.r+6)*Math.sin(a),x2:g.cx,y2:g.cy,stroke:'var(--line)','stroke-width':1.5}))}
   L.append(v);const P={};
-  ids.forEach((id,i)=>{const q=at(g,i/slots),c=cur.nodes[id];P[id]={x:q.x,y:q.y};
+  ids.forEach((id,i)=>{const q=sl.pos(i),c=cur.nodes[id];P[id]={x:q.x,y:q.y};
     if(c.k.length){const G=s('g',{class:'sat',style:`transform-origin:${q.x}px ${q.y}px;animation-delay:${-i*7}s`}),m=Math.min(c.k.length,10);v.append(s('circle',{cx:q.x,cy:q.y,r:g.rc+7,fill:'none',stroke:'var(--line)'}));
       for(let j=0;j<m;j++){const a=j/m*6.283;G.append(s('circle',{cx:q.x+(g.rc+7)*Math.cos(a),cy:q.y+(g.rc+7)*Math.sin(a),r:4,fill:col(cur.nodes[c.k[j]])}))}v.append(G)}
     const b=planet(c,q.x,q.y,g.rc,'kid');b.dataset.id=id;grab(b,id);L.append(b)});
   const sun=planet(n,g.cx,g.cy,g.Rc,'sun');sun.onclick=()=>edit(pos);sun.title='Modifica';L.append(sun);
-  const q=at(g,ids.length/slots),pl=h('button',{className:'p plus',textContent:'+',onclick:adder});pl.setAttribute('aria-label','Aggiungi un’idea');Object.assign(pl.style,{left:q.x+'px',top:(ids.length?q.y:g.cy+g.R)+'px',width:'56px',height:'56px'});L.append(pl);
+  const q=sl.plus,pl=h('button',{className:'p plus',textContent:'+',onclick:adder});pl.setAttribute('aria-label','Aggiungi un’idea');Object.assign(pl.style,{left:q.x+'px',top:q.y+'px',width:2*sl.pr+'px',height:2*sl.pr+'px',fontSize:Math.min(26,sl.pr+5)+'px'});L.append(pl);
   if(up){const u=planet(cur.nodes[up],UP.x,UP.y,UP.r,'up');u.dataset.up=up;u.onclick=()=>goUp();u.setAttribute('aria-label','Torna a '+cur.nodes[up].t);L.append(u)}
-  layout={g,P,ids};
+  layout={g,P,ids,f0:sl.f0};
   S.querySelectorAll('.layer').forEach(e=>{if(e!==old)e.remove()});$('pages')?.remove();S.append(L);
   L.querySelectorAll('.kid').forEach(b=>fit(b,g.rc));fit(sun,g.Rc);L.querySelectorAll('.up').forEach(b=>fit(b,UP.r));
   if(pages>1){const mv=d=>()=>{page=(page+d+pages)%pages;draw()};const a=h('button',{textContent:'‹',onclick:mv(-1)}),z=h('button',{textContent:'›',onclick:mv(1)});a.setAttribute('aria-label','Idee precedenti');z.setAttribute('aria-label','Idee successive');S.append(h('div',{id:'pages'},a,`${page+1} di ${pages}`,z))}
@@ -300,9 +309,8 @@ function grab(b,id){
     drag.over=o||null;b.parentNode.querySelectorAll('.p').forEach(z=>z.classList.toggle('over',!!o&&(z.dataset.id===o||z.dataset.up===o)))};
   const end=ok=>()=>{if(!drag||drag.id!==id)return;clearTimeout(drag.t);const d=drag;drag=null;if(!d.on)return;setTimeout(()=>sup=false,60);if(!ok)return draw();
     if(d.over){const to=cur.nodes[d.over].t;change(()=>move(id,d.over));return toast('Spostata in “'+to+'”',undo)}
-    const g=layout.g,near=(x,y)=>{let m=1e9,i=0;g.T.forEach((q,j)=>{const z=Math.hypot(q.x-x,q.y-y);if(z<m-.01){m=z;i=j}});return i};
-    const a=near(d.px,d.py),rest=layout.ids.filter(k=>k!==id),pr=rest.map(k=>near(layout.P[k].x,layout.P[k].y));
-    const i=pr.filter(z=>z<a).length+page*g.cap;
+    const g=layout.g,turn=(x,y)=>mod(Math.atan2(y-g.cy,x-g.cx)/(2*Math.PI)+.25-layout.f0+1e-6),a=turn(d.px,d.py),pr=layout.ids.filter(k=>k!==id).map(k=>turn(layout.P[k].x,layout.P[k].y));
+    let i=pr.filter(z=>z<a).length;if(i===pr.length&&pr.length&&1-a+pr[0]<a-pr.at(-1))i=0;i+=page*g.cap; // prima del primo o dopo l'ultimo: vince il più vicino
     if(cur.nodes[pos].k.indexOf(id)===i)return draw();
     change(()=>move(id,pos,i))};
   b.onpointerup=end(true);b.onpointercancel=end(false)}
