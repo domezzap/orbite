@@ -6,6 +6,7 @@ App web per mappe mentali a orbite: l'idea principale al centro, le sotto-idee i
 - Tieni premuto per modificare titolo, simbolo, colore e nota.
 - Trascina per riordinare o spostare un'idea dentro un'altra.
 - Ricerca, vista a elenco, annulla, importazione da testo e OPML.
+- Backup completo in un file, con ripristino.
 
 Su iPhone: apri il sito in Safari, poi Condividi, Aggiungi alla schermata Home.
 
