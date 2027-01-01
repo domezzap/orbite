@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Orbite mappe mentali</title>
-<meta name="claude:search" content="App in italiano per mappe mentali a orbite, simile a Mindly. Ogni idea è un pianeta con le sotto-idee intorno: si tocca per entrare, si trascina per riordinare o spostare. Ha note, colori, ricerca, elenco, annulla, importazione ed esportazione OPML. Fondo petrolio scuro con dischi concentrici e pianeti colorati.">
+<meta name="claude:search" content="App in italiano per mappe mentali a orbite, simile a Mindly. Ogni idea è un pianeta con le sotto-idee intorno: si tocca per entrare, si trascina per riordinare o spostare. Ha note, colori, ricerca, elenco, annulla, importazione ed esportazione OPML. Fondo bianco, orbite circolari e pianeti colorati; l'idea madre sta in alto a sinistra.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#092733">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Orbite">
@@ -14,16 +14,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
 <style>
-/* un'unica tavolozza notturna per entrambi i temi */
-:root{--bg:#0d3340;--deep:#092733;--b1:#12404f;--b2:#184d5e;--line:#4f8796;--ink:#f3f7f6;--soft:#b5d0d6;--dark:#10262e;--sun:#ffd166}
+/* un'unica tavolozza chiara, fondo bianco, per entrambi i temi */
+:root{--bg:#fff;--deep:#fff;--b1:#fff;--b2:#fff;--line:#b3c3c9;--ink:#10262e;--soft:#56696f;--dark:#10262e;--sun:#0f6a85}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:22px;background:none;cursor:pointer;padding:0 14px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button:hover{background:#ffffff14}
-button.go{background:var(--sun);color:var(--dark);font-weight:600}
+button:hover{background:#10262e0f}
+button.go{background:var(--sun);color:#fff;font-weight:600}
 button:disabled{opacity:.35;cursor:default}
 input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 [hidden]{display:none!important}
@@ -53,7 +53,7 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 </section>
 
 <style>
-#bar{display:flex;align-items:center;gap:2px;padding:4px 6px;background:var(--deep)}
+#bar{display:flex;align-items:center;gap:2px;padding:4px 6px;background:var(--deep);border-bottom:1px solid #e3e9eb}
 #bar button{padding:0;width:44px;flex:none;display:grid;place-items:center}
 #bar svg,.x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #name{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -62,18 +62,17 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 .layer>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .p{position:absolute;padding:0!important;min-height:0;border-radius:50%;color:var(--dark);display:grid;place-items:center;touch-action:none;transform:translate(-50%,-50%)}
 .p,.p:hover{background:var(--c)}
-.p:hover{box-shadow:0 0 0 4px #ffffff40}
+.p:hover{box-shadow:0 0 0 4px #10262e1f}
 .lab{display:block;text-align:center;font-weight:500;line-height:1.12;hyphens:manual;overflow-wrap:break-word;overflow:hidden;pointer-events:none}
 .p.sun .lab{font-weight:600}
 .p.plus,.p.plus:hover{background:var(--deep);color:var(--ink);border:2px dashed var(--line);font-size:26px;line-height:1}
-.p.up{align-items:end;transform:translate(-50%,0)}
-.p.up .lab{font-size:14px;white-space:nowrap;text-overflow:ellipsis;padding-bottom:11px}
-.p.drag{z-index:5;opacity:.88;box-shadow:0 10px 0 #0003}
+.p.up{outline:2px solid var(--line);outline-offset:4px}
+.p.drag{z-index:5;opacity:.88;box-shadow:0 8px 0 #10262e22}
 .p.over{box-shadow:0 0 0 7px var(--sun)!important}
 .sat{animation:spin 50s linear infinite;transform-box:view-box}
 @keyframes spin{to{transform:rotate(360deg)}}
-#pages{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--deep);border-radius:22px;z-index:3;white-space:nowrap}
-#foot{min-height:56px;max-height:84px;border-radius:0;background:var(--deep);color:var(--soft);font-size:15px;line-height:1.35;padding:8px 16px;text-align:left;white-space:pre-line;overflow:hidden;width:100%}
+#pages{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:var(--deep);border:1px solid var(--line);border-radius:22px;z-index:3;white-space:nowrap}
+#foot{border-top:1px solid #e3e9eb;min-height:56px;max-height:84px;border-radius:0;background:var(--deep);color:var(--soft);font-size:15px;line-height:1.35;padding:8px 16px;text-align:left;white-space:pre-line;overflow:hidden;width:100%}
 </style>
 <section id="map" class="view" hidden>
   <div id="bar">
@@ -89,7 +88,7 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 </section>
 
 <style>
-#veil{position:fixed;inset:0;background:#04171fb0;z-index:10;display:flex;justify-content:center;align-items:flex-start}
+#veil{position:fixed;inset:0;background:#10262e73;z-index:10;display:flex;justify-content:center;align-items:flex-start}
 #veil.low{align-items:flex-end}
 .sheet{width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:var(--b1);padding:14px 16px 18px;border-radius:0 0 24px 24px}
 .low .sheet{border-radius:24px 24px 0 0;max-height:92%}
@@ -106,16 +105,16 @@ input,textarea{width:100%;font-size:16px;background:var(--deep);border:1px solid
 .items button{text-align:left;border-radius:12px;padding:8px 12px;height:auto;overflow-wrap:break-word}
 .items small{display:block;color:var(--soft);font-size:14px;white-space:pre-line}
 .items i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:9px}
-.danger{color:#ffb3a1}
-#toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:var(--dark);border-radius:24px;padding:4px 6px 4px 18px;display:flex;align-items:center;gap:6px;z-index:20;width:max-content;max-width:92vw;min-height:46px}
-#toast span{padding-right:10px}#toast button{font-weight:600;flex:none}
+.danger{color:#b8321b}
+#toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:24px;padding:4px 6px 4px 18px;display:flex;align-items:center;gap:6px;z-index:20;width:max-content;max-width:92vw;min-height:46px}
+#toast span{padding-right:10px}#toast button{color:#9fdcf0;font-weight:600;flex:none}
 </style>
 <div id="veil" hidden></div>
 <div id="toast" role="status" hidden></div>
 
 <script>
 {
-const $=i=>document.getElementById(i), COL=['#f3ead7','#ff8a6e','#ffd166','#7cc6f2','#7fd8b4','#f7a1c4','#b9a7f0'], CN=['Avorio','Corallo','Sole','Cielo','Menta','Rosa','Lilla'];
+const $=i=>document.getElementById(i), COL=['#eedcb2','#ff8a6e','#ffd166','#7cc6f2','#7fd8b4','#f7a1c4','#b9a7f0'], CN=['Sabbia','Corallo','Sole','Cielo','Menta','Rosa','Lilla'];
 const NS='http://www.w3.org/2000/svg', uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
 const h=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='c')e.style.setProperty('--c',p[a]);else if(a in e&&a!=='list')e[a]=p[a];else e.setAttribute(a,p[a])}e.append(...k.filter(x=>x!=null));return e};
 const s=(t,p={},...k)=>{const e=document.createElementNS(NS,t);for(const a in p)e.setAttribute(a,p[a]);e.append(...k);return e};
@@ -235,12 +234,15 @@ function open(m,at){cur=m;pos=at&&m.nodes[at]?at:m.root;page=0;hist=[];$('undo')
 
 /* ---------- orbite ---------- */
 const parentOf=id=>Object.keys(cur.nodes).find(k=>cur.nodes[k].k.includes(id))||null;
+const UP={x:48,y:48,r:36}; // la madre, in alto a sinistra
 function geometry(n,up){
-  const S=$('stage'),W=S.clientWidth,top=up?46:4,cx=W/2;let H=S.clientHeight;
-  const calc=rc=>{const re=rc+11,cy=top+(H-top)/2;let ry=(H-top)/2-re-4,rx=W/2-re-4;if(rx<ry)ry=Math.min(ry,rx*1.5);else rx=Math.min(rx,ry*1.7);rx=Math.max(rx,60);ry=Math.max(ry,60);
-    const T=[];let len=0;for(let i=0;i<=360;i++){const a=i*Math.PI/180-Math.PI/2,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);if(i)len+=Math.hypot(x-T[i-1].x,y-T[i-1].y);T.push({x,y,len})}
-    return{W,H,cx,cy,rc,re,rx,ry,T,len,cap:Math.max(2,Math.floor(len/(2*re+2))-1),Rc:Math.max(40,Math.min(92,Math.min(rx,ry)-re-8))}};
-  let g=calc(Math.max(36,Math.min(56,Math.min(W,H)*.115)));if(n>g.cap)g=calc(38);if(n>g.cap){H-=50;g=calc(38)}return g}
+  const S=$('stage'),W=S.clientWidth,cx=W/2;let H=S.clientHeight;
+  const calc=rc=>{const cy=H/2,re=rc+9;let lim=Math.min(W,H)/2-3;if(up)lim=Math.min(lim,Math.hypot(cx-UP.x,cy-UP.y)-UP.r-8);
+    const R=Math.max(70,lim-re),len=2*Math.PI*R,T=[];
+    for(let i=0;i<=360;i++){const a=i*Math.PI/180-Math.PI/2;T.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),len:len*i/360})}
+    return{W,H,cx,cy,rc,re,R,T,len,cap:Math.max(2,Math.floor(len/(2*re+1))-1),Rc:Math.max(36,Math.min(92,R-re-8))}};
+  const top=Math.max(34,Math.min(56,Math.min(W,H)*.115)),go=()=>{let g;for(let rc=top;;rc-=2){g=calc(Math.max(34,rc));if(n<=g.cap||rc<=34)return g}};
+  let g=go();if(n>g.cap){H-=50;g=go()}return g}
 const at=(g,f)=>{const l=f*g.len;return g.T.find(p=>p.len>=l)||g.T[0]};
 function fit(b,r){const l=b.firstChild,w=r*1.56;l.style.width=w+'px';l.style.maxHeight=r*1.5+'px';let f=Math.min(21,r*.34);for(;;f-=1){l.style.fontSize=f+'px';if(f<=12||(l.scrollHeight<=r*1.5&&l.scrollWidth<=w+1))break}}
 const V='aeiouàèéìíòóùú',soft=t=>t.replace(/\p{L}{8,}/gu,w=>[`([${V}]([^${V}]))(?=\\2[${V}])`,`(.[${V}][lmnrsct])(?=[^${V}h\u00AD][${V}r].)`,`(..[${V}])(?=[^${V}\u00AD][${V}].)`].reduce((a,r)=>a.replace(new RegExp(r,'gi'),'$1\u00AD'),w));
@@ -252,18 +254,18 @@ function draw(anim){
   if(anim?.show){const i=n.k.indexOf(anim.show);if(i>=0)page=Math.floor(i/g.cap)}
   page=Math.min(page,pages-1);
   const ids=n.k.slice(page*g.cap,(page+1)*g.cap),slots=ids.length+1,L=h('div',{className:'layer'}),v=s('svg',{'aria-hidden':'true'});
-  for(const [k,f] of [[1.75,'var(--b1)'],[1,'var(--b2)']])v.append(s('ellipse',{cx:g.cx,cy:g.cy,rx:g.rx*k,ry:g.ry*k,fill:f,stroke:k===1?'var(--line)':'none'}));
+  v.append(s('circle',{cx:g.cx,cy:g.cy,r:g.R,fill:'none',stroke:'var(--line)','stroke-width':1.5}));
   L.append(v);const P={};
   ids.forEach((id,i)=>{const q=at(g,i/slots),c=cur.nodes[id];P[id]={x:q.x,y:q.y};
     if(c.k.length){const G=s('g',{class:'sat',style:`transform-origin:${q.x}px ${q.y}px;animation-delay:${-i*7}s`}),m=Math.min(c.k.length,10);v.append(s('circle',{cx:q.x,cy:q.y,r:g.rc+7,fill:'none',stroke:'var(--line)'}));
       for(let j=0;j<m;j++){const a=j/m*6.283;G.append(s('circle',{cx:q.x+(g.rc+7)*Math.cos(a),cy:q.y+(g.rc+7)*Math.sin(a),r:4,fill:col(cur.nodes[c.k[j]])}))}v.append(G)}
     const b=planet(c,q.x,q.y,g.rc,'kid');b.dataset.id=id;grab(b,id);L.append(b)});
   const sun=planet(n,g.cx,g.cy,g.Rc,'sun');sun.onclick=()=>edit(pos);sun.title='Modifica';L.append(sun);
-  const q=at(g,ids.length/slots),pl=h('button',{className:'p plus',textContent:'+',onclick:adder});pl.setAttribute('aria-label','Aggiungi un’idea');Object.assign(pl.style,{left:q.x+'px',top:(ids.length?q.y:g.cy+g.ry)+'px',width:'56px',height:'56px'});L.append(pl);
-  if(up){const u=planet(cur.nodes[up],g.cx,-150,97,'up');u.dataset.up=up;u.onclick=()=>goUp();u.setAttribute('aria-label','Torna a '+cur.nodes[up].t);u.firstChild.style.maxWidth='130px';L.append(u)}
+  const q=at(g,ids.length/slots),pl=h('button',{className:'p plus',textContent:'+',onclick:adder});pl.setAttribute('aria-label','Aggiungi un’idea');Object.assign(pl.style,{left:q.x+'px',top:(ids.length?q.y:g.cy+g.R)+'px',width:'56px',height:'56px'});L.append(pl);
+  if(up){const u=planet(cur.nodes[up],UP.x,UP.y,UP.r,'up');u.dataset.up=up;u.onclick=()=>goUp();u.setAttribute('aria-label','Torna a '+cur.nodes[up].t);L.append(u)}
   layout={g,P,ids};
   S.querySelectorAll('.layer').forEach(e=>{if(e!==old)e.remove()});$('pages')?.remove();S.append(L);
-  L.querySelectorAll('.kid').forEach(b=>fit(b,g.rc));fit(sun,g.Rc);
+  L.querySelectorAll('.kid').forEach(b=>fit(b,g.rc));fit(sun,g.Rc);L.querySelectorAll('.up').forEach(b=>fit(b,UP.r));
   if(pages>1){const mv=d=>()=>{page=(page+d+pages)%pages;draw()};const a=h('button',{textContent:'‹',onclick:mv(-1)}),z=h('button',{textContent:'›',onclick:mv(1)});a.setAttribute('aria-label','Idee precedenti');z.setAttribute('aria-label','Idee successive');S.append(h('div',{id:'pages'},a,`${page+1} di ${pages}`,z))}
   $('name').textContent=cur.nodes[cur.root].t+(cur.sample?' (esempio)':'');
   $('foot').textContent=n.n||(ids.length?'Tocca un pianeta per entrarci. Tienilo premuto per modificarlo, trascinalo per spostarlo.':'Tocca + per aggiungere la prima idea qui.');
@@ -294,7 +296,7 @@ function grab(b,id){
     if(!drag.on){drag.on=true;sup=true;clearTimeout(drag.t);b.classList.add('drag');document.querySelectorAll('.sat').forEach(x=>x.style.animationPlayState='paused')}
     const p=layout.P[id],x=p.x+dx,y=p.y+dy;b.style.left=x+'px';b.style.top=y+'px';drag.px=x;drag.py=y;
     let o=layout.ids.find(k=>k!==id&&Math.hypot(layout.P[k].x-x,layout.P[k].y-y)<layout.g.rc*.75);
-    const U=b.parentNode.querySelector('.up');if(!o&&U&&y<40)o=U.dataset.up;
+    const U=b.parentNode.querySelector('.up');if(!o&&U&&Math.hypot(x-UP.x,y-UP.y)<UP.r+22)o=U.dataset.up;
     drag.over=o||null;b.parentNode.querySelectorAll('.p').forEach(z=>z.classList.toggle('over',!!o&&(z.dataset.id===o||z.dataset.up===o)))};
   const end=ok=>()=>{if(!drag||drag.id!==id)return;clearTimeout(drag.t);const d=drag;drag=null;if(!d.on)return;setTimeout(()=>sup=false,60);if(!ok)return draw();
     if(d.over){const to=cur.nodes[d.over].t;change(()=>move(id,d.over));return toast('Spostata in “'+to+'”',undo)}
