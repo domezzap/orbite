@@ -145,7 +145,7 @@ const SAMPLE=`Viaggio a Lisbona
     Documenti
   Budget`;
 function newMap(t){const r=uid();return{id:uid(),root:r,updated:Date.now(),nodes:{[r]:{t,n:'',c:0,k:[]}}}}
-function addNode(m,pid,t,n=''){const p=m.nodes[pid],id=uid();m.nodes[id]={t,n,c:pid===m.root?1+p.k.length%6:p.c,k:[]};p.k.push(id);return id}
+function addNode(m,pid,t,n=''){const p=m.nodes[pid],id=uid();m.nodes[id]={t,n,c:autoCol(m,pid),k:[]};p.k.push(id);return id}
 function parse(txt){
   const L=txt.replace(/\t/g,'    ').split(/\r?\n/).filter(l=>l.trim()).map(l=>({d:l.match(/^ */)[0].length,t:l.trim()}));
   if(!L.length)return null;
@@ -338,16 +338,18 @@ function show(el,low){$('toast').hidden=true;const V=$('veil');V.className=low?'
 function close(){if(!sheet)return;sheet=null;$('veil').hidden=true;$('veil').replaceChildren();if(cur)draw()}
 $('veil').onclick=e=>{if(e.target===$('veil'))close()};
 const panel=(title,...k)=>{const e=h('div',{className:'sheet'},h('div',{className:'row'},h('h2',{textContent:title}),X()),...k);e.setAttribute('role','dialog');e.setAttribute('aria-label',title);return e};
+function swatches(get,set){const C=h('div',{className:'cols'}),paint=()=>C.replaceChildren(...COL.map((c,i)=>{const b=h('button',{type:'button',c,onpointerdown:e=>e.preventDefault(),onclick:()=>{set(i);paint()}},h('i'));b.setAttribute('aria-label',CN[i]);b.setAttribute('aria-pressed',get()===i);return b}));paint();return C}
+const autoCol=(m,pid)=>pid===m.root?1+m.nodes[pid].k.length%6:m.nodes[pid].c;
 function adder(){
-  const i=h('input',{id:'addtext',placeholder:'Scrivi un’idea',enterKeyHint:'enter',autocomplete:'off'}),n=pos;
-  const f=h('form',{className:'row',style:'margin-top:10px;flex-wrap:nowrap',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(!t)return close();mark();const id=addNode(cur,n,t);touch();draw({show:id});i.value='';i.focus()}},i,h('button',{className:'go',textContent:'Aggiungi'}));
-  show(panel('Nuova idea in “'+cur.nodes[n].t+'”',f));i.focus()}
+  const n=pos,i=h('input',{id:'addtext',placeholder:'Scrivi un’idea',enterKeyHint:'done',autocomplete:'off'});let c=autoCol(cur,n);
+  const ok=h('button',{className:'go x'},s('svg',{viewBox:'0 0 24 24'},s('path',{d:'M5 12.5l4.5 4.5L19 7.5'})));ok.setAttribute('aria-label','Aggiungi');ok.style.flex='none';
+  const f=h('form',{className:'row',style:'margin-top:10px;flex-wrap:nowrap',onsubmit:e=>{e.preventDefault();const t=i.value.trim();if(!t||!cur.nodes[n])return close();mark();const id=addNode(cur,n,t);cur.nodes[id].c=c;touch();i.blur();close();draw({show:id})}},i,ok);
+  show(panel('Nuova idea in “'+cur.nodes[n].t+'”',f,swatches(()=>c,v=>c=v)));i.focus()}
 function edit(id){
   const n=()=>cur.nodes[id];let marked=false;
   const upd=(k,v)=>{if(!n()||n()[k]===v)return;if(!marked){mark();marked=true}n()[k]=v;touch()};
   const t=h('input',{id:'edt',value:n().t,autocomplete:'off',oninput:()=>upd('t',t.value)}),e=h('input',{id:'ede',value:n().e||'',maxLength:8,autocomplete:'off',oninput:()=>upd('e',e.value.trim())}),
-   o=h('textarea',{id:'edn',rows:4,value:n().n,oninput:()=>upd('n',o.value)}),C=h('div',{className:'cols'});
-  const paint=()=>C.replaceChildren(...COL.map((c,i)=>{const b=h('button',{c,onclick:()=>{upd('c',i);paint()}},h('i'));b.setAttribute('aria-label',CN[i]);b.setAttribute('aria-pressed',n().c===i);return b}));paint();
+   o=h('textarea',{id:'edn',rows:4,value:n().n,oninput:()=>upd('n',o.value)}),C=swatches(()=>n().c,i=>upd('c',i));
   const R=h('div',{className:'row'});
   if(id!==cur.root)R.append(h('button',{textContent:'Sposta in…',onclick:()=>search(id)}),h('button',{className:'danger',textContent:'Elimina',onclick:()=>del(id)}));
   R.append(h('button',{className:'go',style:'margin-left:auto',textContent:'Fatto',onclick:close}));
